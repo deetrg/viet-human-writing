@@ -1,0 +1,28 @@
+name: Bắt nhầm
+description: Skill hoặc scan.py sửa/bắt một câu vốn tự nhiên
+title: "[Bắt nhầm] "
+labels: ["bat-nham"]
+body:
+  - type: textarea
+    id: original
+    attributes:
+      label: Câu gốc (người viết)
+    validations:
+      required: true
+  - type: textarea
+    id: changed
+    attributes:
+      label: Skill sửa thành gì, hoặc scan.py báo gì
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Vì sao câu gốc ổn
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Công cụ đã dùng
+      placeholder: "Claude Code, ChatGPT Custom Instructions, Gemini Gem..."

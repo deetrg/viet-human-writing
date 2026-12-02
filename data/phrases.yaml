@@ -1,0 +1,901 @@
+# Danh sách cụm từ và kiểu câu làm văn tiếng Việt nghe như AI viết.
+# Đây là nguồn gốc của references/phrases.md (chạy: python3 scripts/build.py).
+#
+# Định dạng (giữ đúng để script đọc được, không cần thư viện ngoài):
+# - id: chữ thường, số, gạch nối; không trùng
+#   phrase: "cụm từ hoặc kiểu câu"; dùng ... cho chỗ trống
+#   match: "regex (tùy chọn) để scripts/scan.py bắt; không phân biệt hoa thường"
+#   category: mo-bai | ket-bai | thoi-phong | tu-noi | rao-don | van-dich | cau-truc | dinh-dang | xung-ho | marketing
+#   severity: high (gặp 1 lần là sửa) | medium (sửa khi có thêm dấu hiệu khác) | low (chỉ sửa khi dày đặc)
+#   register: all | casual | social | business | formal (mức giọng mà cụm này lạc giọng; all = mọi mức)
+#   why: "vì sao nghe như AI"
+#   replace: "cách thay tự nhiên"
+#   source: mã nguồn trong references/sources.md, cách nhau bằng dấu phẩy
+
+# ---------- Mở bài ----------
+- id: chac-chan-roi
+  phrase: "Chắc chắn rồi! / Tất nhiên rồi! / Dĩ nhiên!"
+  match: "(chắc chắn rồi|tất nhiên rồi|dĩ nhiên rồi)\\s*[!.]"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Lời chatbot nhận lệnh, sót lại trong văn bản gửi người khác."
+  replace: "Xóa. Vào thẳng nội dung."
+  source: tanphat, humanizer, obs
+- id: cau-hoi-hay
+  phrase: "Câu hỏi hay! / Câu hỏi rất thú vị!"
+  match: "câu hỏi (rất )?(hay|thú vị)"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Khen người hỏi theo phản xạ chatbot."
+  replace: "Xóa. Trả lời luôn."
+  source: humanizer, obs
+- id: duoi-day-la
+  phrase: "Dưới đây là... / Sau đây là một số..."
+  match: "(dưới đây là|sau đây là)"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Câu dẫn chatbot, người viết thật hiếm khi báo trước danh sách."
+  replace: "Đưa thẳng nội dung; cần dẫn thì nói cụ thể: \"3 quán còn mở sau 10h:\"."
+  source: tanphat, brandsvn, kttl
+- id: trong-the-gioi-ngay-nay
+  phrase: "Trong thế giới ngày nay / Trong xã hội hiện đại ngày nay"
+  match: "(thế giới|xã hội)( hiện đại)? ngày nay"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Câu mở đặt được trước mọi đề tài, không mang thông tin."
+  replace: "Bỏ. Mở bằng sự việc, con số hoặc chuyện cụ thể."
+  source: tanphat, obs
+- id: thoi-dai-so
+  phrase: "Trong thời đại công nghệ số / Trong kỷ nguyên số / Trong thời đại 4.0"
+  match: "(thời đại (công nghệ|số|4\\.0|số hóa)|kỷ nguyên số)"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Khuôn mở bài kiểu bài luận, AI dùng cho mọi chủ đề."
+  replace: "Bỏ, hoặc nêu đúng thay đổi đang nói tới (\"Từ khi Zalo có thanh toán...\")."
+  source: tanphat, kttl
+- id: trong-boi-canh
+  phrase: "Trong bối cảnh ... ngày càng phát triển"
+  match: "trong bối cảnh"
+  category: mo-bai
+  severity: medium
+  register: all
+  why: "Thay tên đề tài vào câu vẫn đúng, tức là câu rỗng. Báo chí cũng dùng nên chỉ sửa khi mở bài."
+  replace: "Nói thẳng bối cảnh cụ thể hoặc bỏ."
+  source: kttl, brandsvn, tanphat
+- id: ban-da-bao-gio
+  phrase: "Bạn đã bao giờ tự hỏi...?"
+  match: "bạn (đã )?(bao giờ|có bao giờ) (tự hỏi|nghĩ)"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Câu hỏi tu từ mở bài mẫu của content AI."
+  replace: "Nói luôn điều muốn nói."
+  source: tanphat, obs
+- id: hay-cung-kham-pha
+  phrase: "Hãy cùng khám phá / Hãy cùng tìm hiểu / Cùng điểm qua"
+  match: "(hãy )?cùng (nhau )?(khám phá|tìm hiểu|điểm qua)"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Lời dẫn chương trình dịch từ \"let's explore/dive in\"."
+  replace: "Bỏ. Bắt đầu bằng ý thứ nhất."
+  source: tanphat, humanizer
+- id: bai-viet-nay-se
+  phrase: "Bài viết này sẽ giúp bạn... / Trong bài viết này, chúng ta sẽ..."
+  match: "(bài viết này|trong bài viết này)"
+  category: mo-bai
+  severity: high
+  register: social
+  why: "Văn bản tự giới thiệu chính nó thay vì nói về đề tài."
+  replace: "Bỏ câu giới thiệu, đưa nội dung luôn."
+  source: tanphat, humanizer
+- id: khong-con-nghi-ngo
+  phrase: "Không còn nghi ngờ gì nữa, ... / Không thể phủ nhận rằng..."
+  match: "(không còn nghi ngờ gì|không thể phủ nhận)"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Khẳng định rỗng để tạo trọng lượng."
+  replace: "Đưa bằng chứng; bỏ phần rào đầu câu."
+  source: tanphat
+- id: noi-ve-x
+  phrase: "Khi nói đến X, ... / Nhắc đến X, không thể không nhắc đến Y"
+  match: "(khi nói (đến|về)|không thể không nhắc đến)"
+  category: mo-bai
+  severity: medium
+  register: all
+  why: "Câu dẫn sáo kiểu văn mẫu, dịch từ \"when it comes to\"."
+  replace: "\"X thì...\" hoặc vào thẳng."
+  source: obs
+
+- id: hy-vong-email
+  phrase: "Tôi hy vọng email này đến với anh/chị trong tâm trạng tốt"
+  match: "hy vọng (email|thư) này đến"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Dịch nguyên \"I hope this email finds you well\"; người Việt không mở thư như vậy."
+  replace: "Bỏ. \"Chào anh Tuấn,\" rồi vào việc."
+  source: obs
+- id: viet-email-nham
+  phrase: "Tôi viết email này nhằm/để thông báo rằng..."
+  match: "(viết|gửi) (email|thư) này (nhằm|để)"
+  category: mo-bai
+  severity: high
+  register: all
+  why: "Dịch \"I am writing to inform you\"; nói về lá thư thay vì nói việc."
+  replace: "Nói việc luôn: \"Báo cáo quý 4 em xin lùi sang thứ Sáu ạ.\""
+  source: obs
+
+# ---------- Kết bài ----------
+- id: tom-lai
+  phrase: "Tóm lại, ... / Nói tóm lại / Kết luận lại"
+  match: "(tóm lại|kết luận lại)"
+  category: ket-bai
+  severity: high
+  register: casual
+  why: "Nhắc lại ý vừa nói; trong tin nhắn hay bài ngắn thì lộ ngay."
+  replace: "Bỏ đoạn tóm tắt. Kết bằng dữ kiện cuối hoặc việc cần làm."
+  source: tanphat, kttl, brandsvn
+- id: nhin-chung
+  phrase: "Nhìn chung, ... / Có thể thấy, ... / Như vậy, có thể thấy..."
+  match: "(nhìn chung|có thể thấy)"
+  category: ket-bai
+  severity: medium
+  register: all
+  why: "Câu tổng kết cuối đoạn theo khuôn mở-thân-kết."
+  replace: "Bỏ nếu chỉ nhắc lại. Giữ khi thật sự rút ra điều mới."
+  source: tanphat, kttl
+- id: dieu-nay-cho-thay
+  phrase: "Điều này cho thấy... / Điều đó chứng tỏ..."
+  match: "(điều (này|đó) (cho thấy|chứng tỏ))"
+  category: ket-bai
+  severity: medium
+  register: all
+  why: "Câu giải thích lại ví dụ người đọc vừa thấy."
+  replace: "Bỏ, hoặc nối thẳng kết luận vào câu trước."
+  source: tanphat, humanizer
+- id: hy-vong-huu-ich
+  phrase: "Hy vọng bài viết/những thông tin trên hữu ích cho bạn"
+  match: "hy vọng .{0,40}(hữu ích|giúp ích)"
+  category: ket-bai
+  severity: high
+  register: all
+  why: "Câu đóng của chatbot."
+  replace: "Xóa."
+  source: tanphat, kttl, humanizer
+- id: dung-ngan-ngai
+  phrase: "Nếu bạn cần thêm thông tin, đừng ngần ngại liên hệ/hỏi nhé!"
+  match: "(đừng ngần ngại|nếu (bạn )?cần thêm)"
+  category: ket-bai
+  severity: high
+  register: all
+  why: "Lời mời tiếp tục chat của chatbot, dịch từ \"don't hesitate to\"."
+  replace: "Xóa. Cần thì ghi cách liên hệ cụ thể: \"Gọi 09xx nếu cần đổi lịch\"."
+  source: tanphat, humanizer
+- id: ban-co-muon-toi
+  phrase: "Bạn có muốn tôi... không? / Mình có thể giúp bạn thêm..."
+  match: "(bạn có muốn (tôi|mình)|(tôi|mình) có thể giúp (bạn|gì) thêm)"
+  category: ket-bai
+  severity: high
+  register: all
+  why: "Lời chào mời của chatbot dán nhầm vào văn bản."
+  replace: "Xóa."
+  source: humanizer
+- id: chuc-ban-thanh-cong
+  phrase: "Chúc bạn thành công! / Chúc bạn có trải nghiệm tuyệt vời!"
+  match: "chúc (bạn|các bạn) (thành công|có (một )?trải nghiệm)"
+  category: ket-bai
+  severity: medium
+  register: social
+  why: "Lời chúc đóng khuôn ở cuối mọi bài hướng dẫn AI."
+  replace: "Bỏ, hoặc chúc cụ thể nếu hợp (\"đi Đà Lạt vui nha\")."
+  source: obs
+- id: moi-nguoi-thay-sao
+  phrase: "Bạn nghĩ sao? Hãy để lại bình luận bên dưới! / Mọi người thấy sao?"
+  match: "(bạn nghĩ sao|mọi người thấy sao|để lại bình luận)"
+  category: ket-bai
+  severity: medium
+  register: social
+  why: "Câu kéo tương tác dán cuối mọi bài; người đọc đoán trước được."
+  replace: "Bỏ, hoặc hỏi câu cụ thể mà mình thật sự muốn biết."
+  source: x-bedao68, obs
+- id: hay-nho-rang
+  phrase: "Hãy nhớ rằng... / Suy cho cùng, ... / Rốt cuộc thì..."
+  match: "(hãy nhớ rằng|suy cho cùng)"
+  category: ket-bai
+  severity: medium
+  register: all
+  why: "Câu châm ngôn khép bài, dịch từ \"remember/ultimately\"."
+  replace: "Bỏ; nếu là lời khuyên thật thì nói thẳng lời khuyên."
+  source: humanizer, obs
+
+# ---------- Thổi phồng ----------
+- id: dong-vai-tro
+  phrase: "đóng vai trò quan trọng / then chốt / chủ chốt"
+  match: "đóng vai trò"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Cụm bị bắt nhiều nhất trong văn AI tiếng Việt; nói tầm quan trọng thay vì nói việc."
+  replace: "Nói nó làm gì: \"Vitamin D giúp hấp thụ canxi\" thay vì \"đóng vai trò quan trọng trong...\"."
+  source: tanphat, kttl, obs
+- id: mot-phan-khong-the-thieu
+  phrase: "một phần không thể thiếu / không thể thiếu trong"
+  match: "không thể thiếu"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Thổi phồng, không đo được."
+  replace: "Nói tần suất hoặc cách dùng thật: \"ngày nào cũng dùng\"."
+  source: tanphat
+- id: chia-khoa
+  phrase: "chìa khóa thành công / chìa khóa để..."
+  match: "chìa khóa"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Ẩn dụ mòn dịch từ \"the key to\"."
+  replace: "\"muốn X thì cần Y\"."
+  source: tanphat
+- id: mang-lai-nhieu-loi-ich
+  phrase: "mang lại nhiều lợi ích / mang đến giá trị"
+  match: "(mang lại (nhiều )?(lợi ích|giá trị)|mang đến (nhiều )?(lợi ích|giá trị))"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Nói có lợi mà không nói lợi gì."
+  replace: "Kể ra lợi ích cụ thể, kèm số nếu có."
+  source: tanphat
+- id: mo-ra-co-hoi
+  phrase: "mở ra nhiều cơ hội / mở ra chương mới"
+  match: "mở ra (nhiều )?(cơ hội|chương mới)"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Câu tương lai chung chung."
+  replace: "Nêu cơ hội cụ thể hoặc bỏ."
+  source: tanphat, humanizer
+- id: da-dang-phong-phu
+  phrase: "đa dạng và phong phú"
+  match: "đa dạng (và|,) phong phú"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Cặp từ đôi rỗng, gần như luôn đi cùng nhau trong văn AI và văn mẫu."
+  replace: "Đếm ra: \"40 món, có cả đồ chay\"."
+  source: tanphat
+- id: ngay-cang-tro-nen
+  phrase: "ngày càng trở nên phổ biến/quan trọng"
+  match: "ngày càng trở nên"
+  category: thoi-phong
+  severity: medium
+  register: all
+  why: "Xu hướng không có số đo."
+  replace: "Đưa số hoặc mốc: \"năm nay gấp đôi năm ngoái\"; không có số thì bỏ."
+  source: tanphat
+- id: vo-cung
+  phrase: "vô cùng / cực kỳ / hết sức (dày đặc)"
+  match: "(vô cùng|cực kỳ)"
+  category: thoi-phong
+  severity: medium
+  register: all
+  why: "Trạng từ tăng cấp rải đều mọi câu."
+  replace: "Bỏ phần lớn; giữ một chỗ cần nhấn."
+  source: obs
+- id: hanh-trinh
+  phrase: "hành trình (nghĩa bóng)"
+  match: "hành trình"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "\"Hành trình phát triển\", \"hành trình chinh phục\" là từ AI và content marketing dùng mòn, dịch từ \"journey\"."
+  replace: "quá trình, mấy năm qua, chuyện, hoặc kể mốc cụ thể."
+  source: tanphat, obs
+- id: bi-quyet
+  phrase: "bí quyết / tuyệt chiêu / mẹo vàng"
+  match: "(bí quyết|tuyệt chiêu|mẹo vàng)"
+  category: thoi-phong
+  severity: medium
+  register: social
+  why: "Tiêu đề câu view kiểu AI (\"7 bí quyết...\") cho lời khuyên bình thường."
+  replace: "cách, mẹo, kinh nghiệm; hoặc nói thẳng lời khuyên."
+  source: obs
+- id: dot-pha
+  phrase: "đột phá / mang tính cách mạng / thay đổi cuộc chơi"
+  match: "(đột phá|mang tính cách mạng|thay đổi cuộc chơi)"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Từ quảng cáo dịch từ \"groundbreaking/game-changer\"."
+  replace: "Nói nó khác cái cũ ở điểm nào."
+  source: humanizer, obs
+- id: toan-dien
+  phrase: "toàn diện / đa chiều / tối ưu"
+  match: "(toàn diện|đa chiều)"
+  category: thoi-phong
+  severity: medium
+  register: all
+  why: "Từ \"đẹp\" không đo được; hỏi \"toàn diện ở mặt nào\" là lộ."
+  replace: "Nói rõ mặt nào, bao nhiêu."
+  source: kttl
+- id: nang-tam
+  phrase: "nâng tầm / nâng cao trải nghiệm / tối ưu hóa trải nghiệm"
+  match: "(nâng tầm|nâng cao trải nghiệm|tối ưu hóa trải nghiệm)"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Cụm marketing dịch từ \"elevate/enhance the experience\"."
+  replace: "Nói cụ thể đổi gì: \"giao trong 2 giờ\"."
+  source: obs
+- id: mo-khoa-tiem-nang
+  phrase: "mở khóa/khai phá/giải phóng tiềm năng"
+  match: "(mở khóa|khai phá|giải phóng) (toàn bộ )?tiềm năng"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Dịch sát \"unlock your potential\"."
+  replace: "Nói làm được gì sau khi dùng."
+  source: obs
+- id: lien-mach
+  phrase: "liền mạch / mượt mà / trơn tru (trải nghiệm)"
+  match: "liền mạch"
+  category: thoi-phong
+  severity: medium
+  register: all
+  why: "Dịch từ \"seamless\"."
+  replace: "Nói bớt được bước nào: \"đăng nhập một lần là xong\"."
+  source: obs
+- id: minh-chung
+  phrase: "là minh chứng cho / là bằng chứng sống cho"
+  match: "(là minh chứng|bằng chứng sống)"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Dịch \"is a testament to\"."
+  replace: "Nói thẳng sự việc; bỏ phần \"minh chứng\"."
+  source: humanizer, ai-hay
+- id: dau-an
+  phrase: "để lại dấu ấn sâu đậm / ghi dấu ấn"
+  match: "dấu ấn"
+  category: thoi-phong
+  severity: medium
+  register: all
+  why: "Thổi phồng ý nghĩa của một chi tiết thường (\"indelible mark\")."
+  replace: "Nói hệ quả cụ thể hoặc bỏ."
+  source: humanizer
+- id: lan-toa
+  phrase: "lan tỏa giá trị / truyền cảm hứng / chạm đến trái tim"
+  match: "(lan tỏa|truyền cảm hứng|chạm đến trái tim)"
+  category: thoi-phong
+  severity: high
+  register: social
+  why: "Cụm cảm xúc rỗng, dùng cho mọi thương hiệu."
+  replace: "Kể một phản hồi thật của khách, hoặc bỏ."
+  source: obs
+- id: kien-tao
+  phrase: "kiến tạo / đồng hành cùng / sứ mệnh"
+  match: "(kiến tạo|đồng hành cùng|sứ mệnh)"
+  category: thoi-phong
+  severity: medium
+  register: social
+  why: "Từ slogan doanh nghiệp, AI rải vào bài thường."
+  replace: "xây, làm cùng, mục tiêu; hoặc nói việc cụ thể."
+  source: obs
+- id: buc-tranh-toan-canh
+  phrase: "bức tranh toàn cảnh / bức tranh đa sắc màu"
+  match: "bức tranh (toàn cảnh|đa sắc)"
+  category: thoi-phong
+  severity: medium
+  register: all
+  why: "Ẩn dụ mòn dịch từ \"landscape/tapestry\"."
+  replace: "tình hình, thị trường, hoặc tên cụ thể."
+  source: humanizer
+- id: ky-nguyen-moi
+  phrase: "kỷ nguyên mới / bước ngoặt lịch sử / cột mốc quan trọng"
+  match: "(kỷ nguyên mới|bước ngoặt|cột mốc quan trọng)"
+  category: thoi-phong
+  severity: medium
+  register: all
+  why: "Gán tầm vóc lịch sử cho việc bình thường."
+  replace: "Nói chuyện gì xảy ra, ngày nào."
+  source: humanizer
+- id: tuong-lai-tuoi-sang
+  phrase: "tương lai tươi sáng / còn nhiều điều thú vị phía trước"
+  match: "(tương lai tươi sáng|nhiều điều thú vị phía trước)"
+  category: thoi-phong
+  severity: high
+  register: all
+  why: "Đoạn kết lạc quan chung chung."
+  replace: "Bỏ; kết ở dữ kiện cuối hoặc kế hoạch có thật."
+  source: humanizer
+
+- id: he-sinh-thai
+  phrase: "hệ sinh thái (nghĩa bóng, cho sản phẩm thường)"
+  match: "hệ sinh thái"
+  category: thoi-phong
+  severity: low
+  register: casual
+  why: "Từ báo cáo công nghệ AI hay dùng cho cả chuyện đời thường."
+  replace: "Nói rõ: \"đồng bộ với MacBook, AirPods\"."
+  source: obs
+- id: noi-bat-voi
+  phrase: "nổi bật với / sở hữu / tự hào với (thay cho \"có\")"
+  match: "(nổi bật với|sở hữu|tự hào (với|sở hữu))"
+  category: thoi-phong
+  severity: medium
+  register: all
+  why: "Tránh động từ \"có\", dịch từ \"boasts/features\"."
+  replace: "\"có\"."
+  source: humanizer
+
+# ---------- Từ nối, rào đón ----------
+- id: ngoai-ra-ben-canh-do
+  phrase: "Ngoài ra, / Bên cạnh đó, / Hơn nữa, / Thêm vào đó, (mở câu liên tiếp)"
+  match: "(^|[.!?]\\s+)(ngoài ra|bên cạnh đó|hơn nữa|thêm vào đó),"
+  category: tu-noi
+  severity: medium
+  register: all
+  why: "AI mở câu bằng từ nối dày đặc, dịch từ \"Additionally/Moreover\"."
+  replace: "Bỏ phần lớn; nối bằng \"còn\", \"với lại\", hoặc chỉ xuống dòng."
+  source: tanphat, brandsvn
+- id: dang-chu-y-la
+  phrase: "Đáng chú ý là / Điều đáng nói là / Điều thú vị là"
+  match: "(đáng chú ý là|điều đáng nói là|điều thú vị là)"
+  category: tu-noi
+  severity: medium
+  register: all
+  why: "Báo trước là sắp có ý hay thay vì nói luôn."
+  replace: "Bỏ, nói ý luôn."
+  source: humanizer, obs
+- id: dieu-quan-trong-la
+  phrase: "Điều quan trọng là / Cần lưu ý rằng / Lưu ý quan trọng"
+  match: "(điều quan trọng (là|nhất là)|cần lưu ý rằng|lưu ý quan trọng)"
+  category: rao-don
+  severity: medium
+  register: all
+  why: "Nhấn mạnh rỗng, dịch \"It's important to note\"."
+  replace: "Bỏ phần đầu, giữ nội dung lưu ý."
+  source: tanphat
+- id: khong-chi-vay
+  phrase: "Không chỉ vậy, / Không dừng lại ở đó, / Quan trọng hơn cả,"
+  match: "(không chỉ vậy|không dừng lại ở đó|quan trọng hơn cả)"
+  category: tu-noi
+  severity: medium
+  register: all
+  why: "Câu nối kiểu giới thiệu sản phẩm."
+  replace: "Bỏ; ý sau tự đứng được."
+  source: obs
+- id: phu-thuoc-nhieu-yeu-to
+  phrase: "phụ thuộc vào nhiều yếu tố / tùy thuộc vào nhu cầu của bạn"
+  match: "(phụ thuộc vào nhiều yếu tố|tùy (thuộc )?vào nhu cầu)"
+  category: rao-don
+  severity: high
+  register: all
+  why: "Né trả lời. Người hỏi cần một khuyến nghị."
+  replace: "Nêu 1-2 yếu tố quyết định và chọn giúp: \"dưới 15 triệu thì lấy A\"."
+  source: tanphat
+- id: khong-co-cau-tra-loi-duy-nhat
+  phrase: "không có câu trả lời duy nhất / không có công thức chung"
+  match: "(không có câu trả lời duy nhất|không có công thức chung)"
+  category: rao-don
+  severity: high
+  register: all
+  why: "Rào đón trước khi trả lời chung chung."
+  replace: "Bỏ; đưa câu trả lời hay dùng nhất kèm ngoại lệ."
+  source: tanphat
+- id: co-the-noi-rang
+  phrase: "Có thể nói rằng / Ở một mức độ nào đó / Phần nào"
+  match: "(có thể nói rằng|ở một mức độ nào đó)"
+  category: rao-don
+  severity: low
+  register: all
+  why: "Rào nhiều lớp làm câu nào cũng lưng chừng."
+  replace: "Bỏ khi không có lý do thật để dè dặt."
+  source: humanizer
+
+# ---------- Văn dịch ----------
+- id: duoc-boi
+  phrase: "được + động từ + bởi (ứng dụng được thiết kế bởi đội ngũ...)"
+  match: "được \\w+( \\w+)? bởi"
+  category: van-dich
+  severity: high
+  register: all
+  why: "Bị động kiểu tiếng Anh; tiếng Việt nói chủ động."
+  replace: "\"đội ngũ ... thiết kế ứng dụng\", \"app do nhóm ... làm\"."
+  source: obs, viet-nhu-nguoi
+- id: no-chi-vat
+  phrase: "\"nó\" thay cho đồ vật, ứng dụng, ý tưởng"
+  category: van-dich
+  severity: medium
+  register: all
+  why: "Dịch \"it\" máy móc; tiếng Việt hay bỏ chủ ngữ hoặc gọi tên."
+  replace: "Gọi lại tên (\"app này\", \"cái máy\") hoặc bỏ chủ ngữ."
+  source: obs
+- id: mot-cach
+  phrase: "một cách + tính từ (một cách hiệu quả, một cách nhanh chóng)"
+  match: "một cách (?!khác|nào|để|mà)\\w+"
+  category: van-dich
+  severity: high
+  register: all
+  why: "Dịch \"-ly\"; tiếng Việt đặt tính từ thẳng sau động từ."
+  replace: "\"làm nhanh\", \"học hiệu quả hơn\", hoặc bỏ."
+  source: tanphat, obs
+- id: viec-su-dieu
+  phrase: "việc / sự / điều (danh hóa dày đặc: \"việc sử dụng\", \"sự phát triển của\")"
+  category: van-dich
+  severity: medium
+  register: all
+  why: "Biến động từ thành danh từ theo khuôn tiếng Anh, câu nặng và xa."
+  replace: "Dùng động từ: \"mua online tiện hơn\" thay vì \"việc mua sắm trực tuyến mang lại sự tiện lợi\"."
+  source: viet-nhu-nguoi, obs
+- id: dieu-nay
+  phrase: "Điều này... (mở câu liên tục)"
+  match: "(^|[.!?]\\s+)điều này"
+  category: van-dich
+  severity: medium
+  register: all
+  why: "Dịch \"This...\"; mở hai ba câu liền bằng \"Điều này\" là lộ."
+  replace: "Nối vào câu trước bằng \"nên\", \"vì vậy\", hoặc nói rõ \"điều này\" là gì."
+  source: obs
+- id: tien-hanh-thuc-hien
+  phrase: "tiến hành / thực hiện / tiến hành thực hiện việc..."
+  match: "(tiến hành|tiến hành thực hiện)"
+  category: van-dich
+  severity: high
+  register: casual
+  why: "Động từ rỗng; trong chat và email thường nghe như công văn."
+  replace: "Dùng động từ chính: \"rà soát\", \"gọi\", \"gửi\"."
+  source: viet-nhu-nguoi, obs
+- id: dua-ra-quyet-dinh
+  phrase: "đưa ra quyết định / đưa ra lựa chọn / đưa ra giải pháp"
+  category: van-dich
+  severity: low
+  register: casual
+  why: "Dịch \"make a decision\"."
+  replace: "\"quyết\", \"chọn\", \"tính cách xử lý\"."
+  source: obs
+- id: cua-ban
+  phrase: "\"của bạn\" sau mọi danh từ (sức khỏe của bạn, làn da của bạn)"
+  match: "của bạn"
+  category: van-dich
+  severity: medium
+  register: all
+  why: "Dịch \"your\"; tiếng Việt thường bỏ."
+  replace: "Bỏ: \"giữ sức khỏe\", \"da khô\"."
+  source: viet-nhu-nguoi, obs
+- id: voi-ban-co-the
+  phrase: "Với X, bạn có thể... / Để ..., bạn cần..."
+  category: van-dich
+  severity: medium
+  register: all
+  why: "Khuôn câu \"With X, you can\" / \"To..., you need\"."
+  replace: "\"Có X thì...\", \"Muốn ... thì...\"."
+  source: viet-nhu-nguoi
+- id: la-mot-trong-nhung
+  phrase: "là một trong những ... hàng đầu"
+  match: "là một trong những"
+  category: van-dich
+  severity: medium
+  register: all
+  why: "Dịch \"one of the leading\"; khen chung không kiểm được."
+  replace: "Nói xếp hạng có nguồn, hoặc bỏ."
+  source: obs
+- id: di-sau-vao
+  phrase: "đi sâu vào / đào sâu vào (delve into)"
+  match: "(đi sâu vào|đào sâu vào)"
+  category: van-dich
+  severity: high
+  register: all
+  why: "Bản dịch của từ AI kinh điển \"delve\"."
+  replace: "\"nói kỹ\", \"xem kỹ\", hoặc bỏ."
+  source: humanizer, ai-hay
+- id: tan-dung
+  phrase: "tận dụng / khai thác / tối đa hóa (leverage)"
+  category: van-dich
+  severity: low
+  register: casual
+  why: "Từ báo cáo tiếng Anh dịch thẳng, lạc trong chat và bài đời thường."
+  replace: "\"dùng\", \"xài\", \"lấy\"."
+  source: obs
+- id: dieu-huong
+  phrase: "điều hướng (navigate) những thách thức / vượt qua thách thức"
+  match: "(điều hướng|vượt qua) (những |các )?thách thức"
+  category: van-dich
+  severity: medium
+  register: all
+  why: "Dịch \"navigate challenges\"."
+  replace: "Nói khó khăn cụ thể và cách xử lý."
+  source: humanizer, obs
+- id: dong-gop-vao
+  phrase: "góp phần vào / góp phần nâng cao / đóng góp vào sự phát triển"
+  match: "góp phần (vào|nâng cao)"
+  category: van-dich
+  severity: medium
+  register: all
+  why: "Đuôi câu -ing bám vào sự việc để làm nó sâu hơn (contributing to)."
+  replace: "Giữ sự việc, bỏ đuôi; nếu có tác động thật thì nói số."
+  source: humanizer, kttl
+- id: chiu-trach-nhiem
+  phrase: "chịu trách nhiệm cho việc... / đảm bảo rằng"
+  category: van-dich
+  severity: low
+  register: casual
+  why: "Dịch \"be responsible for / ensure that\"; nặng trong văn thường."
+  replace: "\"lo\", \"phụ trách\", \"để\"."
+  source: obs
+- id: o-tren-cung-trang
+  phrase: "ở trên cùng một trang / vào cuối ngày / phá vỡ băng"
+  category: van-dich
+  severity: high
+  register: all
+  why: "Dịch từng chữ thành ngữ tiếng Anh (on the same page, at the end of the day, break the ice)."
+  replace: "\"thống nhất\", \"rốt cuộc\", \"làm quen\"."
+  source: obs
+
+# ---------- Cấu trúc câu ----------
+- id: khong-chi-ma-con
+  phrase: "không chỉ ... mà còn ..."
+  match: "không (chỉ|những) .{1,80}? mà còn"
+  category: cau-truc
+  severity: high
+  register: all
+  why: "Khuôn nhấn hai vế, AI dùng lặp nhiều lần mỗi bài."
+  replace: "Nói hai ý bằng \"và\", \"còn\", hoặc tách hai câu. Giữ tối đa một lần cả bài khi thật cần."
+  source: brandsvn, humanizer, tanphat
+- id: khong-phai-ma-la
+  phrase: "không phải là X, mà là Y / X không chỉ là X, đó là Y"
+  match: "không (phải|chỉ) là .{1,60}?, (mà là|đó là)"
+  category: cau-truc
+  severity: high
+  register: all
+  why: "Phủ định một điều không ai nói để ý sau nghe lớn hơn."
+  replace: "Nói thẳng Y."
+  source: humanizer, viet-nhu-nguoi
+- id: hoi-roi-tra-loi
+  phrase: "X là gì? Đó chính là Y. / Bí mật là gì? Rất đơn giản: ..."
+  category: cau-truc
+  severity: high
+  register: all
+  why: "Tự hỏi tự đáp để tạo kịch tính."
+  replace: "Nói Y luôn."
+  source: humanizer, obs
+- id: bo-ba
+  phrase: "liệt kê đúng ba ý (nhanh chóng, tiện lợi và hiệu quả)"
+  category: cau-truc
+  severity: medium
+  register: all
+  why: "Ý gom cho đủ ba để nghe tròn, ba ý thường trùng nghĩa."
+  replace: "Giữ ý thật, có thể là một hoặc hai; cho mỗi ý một chi tiết."
+  source: humanizer, kttl
+- id: tuong-chung-nhung
+  phrase: "tưởng chừng ... nhưng ... / dù là A hay B, ..."
+  match: "(tưởng chừng|dù (bạn )?là .{1,30} hay)"
+  category: cau-truc
+  severity: medium
+  register: all
+  why: "Khuôn tương phản bao trọn mọi đối tượng."
+  replace: "Nói với đúng một đối tượng."
+  source: brandsvn
+- id: tu-x-den-y
+  phrase: "Từ X đến Y, ... (Từ sinh viên đến dân văn phòng)"
+  match: "(^|[.!?]\\s+)từ .{2,30} đến .{2,30},"
+  category: cau-truc
+  severity: medium
+  register: social
+  why: "Dịch \"From X to Y\", gợi phạm vi giả."
+  replace: "Nói rõ ai dùng."
+  source: humanizer
+- id: cau-ket-mot-dong
+  phrase: "Câu chốt một dòng sau mỗi đoạn (\"Và đó chính là điều tạo nên khác biệt.\")"
+  category: cau-truc
+  severity: high
+  register: all
+  why: "Câu nhấn nhá nhắc lại đoạn trên, AI đặt sau gần như mọi đoạn."
+  replace: "Bỏ; giữ khi câu đó thêm dữ kiện mới."
+  source: humanizer
+- id: nhip-deu
+  phrase: "đoạn nào cũng 3 câu dài bằng nhau"
+  category: cau-truc
+  severity: low
+  register: all
+  why: "Nhịp đều tăm tắp, không có câu ngắn."
+  replace: "Xen câu ngắn, gộp hoặc tách đoạn theo ý."
+  source: kttl, tanphat
+
+# ---------- Định dạng, dấu câu ----------
+- id: gach-ngang-dai
+  phrase: "gạch ngang dài — hoặc – giữa câu"
+  match: "[—–]"
+  category: dinh-dang
+  severity: high
+  register: all
+  why: "Bàn phím Việt không có sẵn; người Việt hầu như không gõ. Báo chí Việt gọi là \"đặc sản của AI\"."
+  replace: "Dấu phẩy, dấu chấm, ngoặc đơn, hoặc gạch thường \" - \"."
+  source: brandsvn, vnexpress, vodinhtri
+- id: in-dam-rai-rac
+  phrase: "in đậm nhiều cụm trong một đoạn"
+  match: "\\*\\*[^*]+\\*\\*"
+  category: dinh-dang
+  severity: high
+  register: all
+  why: "Nhấn mọi thứ thì không nhấn gì; dấu hiệu dán từ chatbot (còn sót **)."
+  replace: "Bỏ hết, giữ tối đa một chỗ thật sự cần."
+  source: kttl, ai-hay, humanizer
+- id: nhan-dam-hai-cham
+  phrase: "- **Nhãn:** câu giải thích (mọi dòng)"
+  category: dinh-dang
+  severity: high
+  register: all
+  why: "Danh sách nhãn in đậm kiểu chatbot."
+  replace: "Viết thành câu, hoặc danh sách gọn không nhãn."
+  source: humanizer, tanphat
+- id: emoji-dau-dong
+  phrase: "emoji làm gạch đầu dòng (✅ 🚀 💡 👉)"
+  match: "(?m)^\\s*[✅🚀💡👉🔥⭐✨📌🎯💪🌟]"
+  category: dinh-dang
+  severity: high
+  register: all
+  why: "Trang trí kiểu bài AI; người thật dùng emoji theo cảm xúc, không làm dấu đầu dòng."
+  replace: "Gạch \"-\" hoặc số; emoji tối đa 1-2 cả bài, ở cuối câu."
+  source: humanizer, obs
+- id: tieu-de-viet-hoa
+  phrase: "Tiêu Đề Viết Hoa Mọi Chữ Cái Đầu"
+  category: dinh-dang
+  severity: high
+  register: all
+  why: "Bắt chước Title Case tiếng Anh; tiếng Việt chỉ viết hoa chữ đầu và tên riêng."
+  replace: "\"Cách chọn laptop cho sinh viên\"."
+  source: humanizer, obs
+- id: tieu-de-thua
+  phrase: "chia mục ## cho tin nhắn hay bài ngắn"
+  category: dinh-dang
+  severity: medium
+  register: casual
+  why: "Tin nhắn có tiêu đề, gạch đầu dòng là dấu chatbot."
+  replace: "Viết thành vài câu liền."
+  source: kttl, brandsvn
+- id: cham-than
+  phrase: "dấu chấm than ở nhiều câu (!!)"
+  match: "!"
+  category: dinh-dang
+  severity: medium
+  register: business
+  why: "Hào hứng giả, nhất là trong email và bài bán hàng."
+  replace: "Dấu chấm; giữ một chấm than nếu thật sự vui."
+  source: obs
+- id: hai-cham-day
+  phrase: "dấu hai chấm dẫn ý trong rất nhiều câu"
+  category: dinh-dang
+  severity: low
+  register: all
+  why: "Khuôn \"Lý do rất đơn giản: ...\" lặp lại."
+  replace: "Viết câu liền."
+  source: viet-nhu-nguoi
+- id: hashtag-dan-hang
+  phrase: "dàn 5-10 hashtag chung chung cuối bài"
+  match: "(#\\w+\\s*){4,}"
+  category: dinh-dang
+  severity: medium
+  register: social
+  why: "Hashtag sinh tự động (#ThanhCong #DongLuc #CuocSong)."
+  replace: "0-2 hashtag có thật sự dùng."
+  source: obs
+- id: cham-cuoi-tin-nhan
+  phrase: "dấu chấm cuối mỗi tin nhắn chat, câu đủ chủ vị như văn viết"
+  category: dinh-dang
+  severity: low
+  register: casual
+  why: "Chat của người Việt thường không chấm cuối và lược chủ ngữ."
+  replace: "Bỏ dấu chấm cuối, câu ngắn, có tiểu từ."
+  source: obs
+
+# ---------- Xưng hô, tiểu từ ----------
+- id: ban-moi-noi
+  phrase: "\"bạn\" với mọi người nhận (sếp, khách lớn tuổi, phụ huynh)"
+  category: xung-ho
+  severity: high
+  register: business
+  why: "Mặc định của AI dịch từ \"you\"; với người trên nghe trống không, xa cách."
+  replace: "anh/chị/cô/chú, Quý khách, hoặc gọi tên + anh/chị. Xem references/xung-ho.md."
+  source: viet-nhu-nguoi, obs
+- id: toi-trong-chat
+  phrase: "\"tôi\" trong chat với bạn bè, người yêu"
+  category: xung-ho
+  severity: medium
+  register: casual
+  why: "\"tôi\" trong chat thân nghe lạnh hoặc đang giận."
+  replace: "mình, tui, tớ, t, anh/em... theo quan hệ."
+  source: obs
+- id: chung-ta-ban-hang
+  phrase: "\"chúng ta\" khi shop nói với khách"
+  category: xung-ho
+  severity: medium
+  register: social
+  why: "Gộp người bán người mua kiểu dịch \"we\"."
+  replace: "shop/mình với khách, hoặc \"anh chị\"."
+  source: obs
+- id: doi-xung-ho
+  phrase: "đổi cặp xưng hô giữa bài (đầu \"em\" sau \"tôi\")"
+  category: xung-ho
+  severity: high
+  register: all
+  why: "AI ghép nhiều đoạn, không giữ vai."
+  replace: "Chọn một cặp, giữ đến hết."
+  source: viet-nhu-nguoi, obs
+- id: thieu-tieu-tu
+  phrase: "tin nhắn thân mật không có \"nha, nhé, á, nè, ha, hen\""
+  category: xung-ho
+  severity: medium
+  register: casual
+  why: "Câu đủ ý nhưng cứng như văn bản; người thật nói có ngữ khí."
+  replace: "Thêm tiểu từ chỗ người ta sẽ nói: \"mai 7h nha\"."
+  source: obs
+- id: thieu-a
+  phrase: "nhắn người trên (sếp, khách, thầy cô) không có \"ạ/dạ\""
+  category: xung-ho
+  severity: medium
+  register: business
+  why: "Thiếu lễ trong văn hóa Việt dù câu đúng ngữ pháp."
+  replace: "\"Dạ\" mở câu trả lời, \"ạ\" cuối câu hỏi hoặc nhờ."
+  source: obs
+- id: lech-vung-mien
+  phrase: "trộn từ Bắc và Nam trong một giọng (\"nhé\" lẫn \"nha\", \"thế\" lẫn \"vậy\")"
+  category: xung-ho
+  severity: low
+  register: casual
+  why: "AI trộn chuẩn Bắc với từ miền Nam; người thật giữ một giọng."
+  replace: "Chọn theo người viết: Bắc (nhé, thế, ạ, bố mẹ), Nam (nha, vậy, hen, ba má)."
+  source: obs
+
+# ---------- Marketing, bán hàng ----------
+- id: san-pham-hoan-hao
+  phrase: "sự lựa chọn hoàn hảo / lựa chọn lý tưởng cho bạn"
+  match: "(lựa chọn (hoàn hảo|lý tưởng))"
+  category: marketing
+  severity: high
+  register: social
+  why: "Khen chung kiểu \"the perfect choice\"."
+  replace: "Nói hợp với ai, vì sao: \"da dầu xài được, không bết\"."
+  source: obs
+- id: chat-luong-hang-dau
+  phrase: "chất lượng hàng đầu / uy tín hàng đầu / đẳng cấp"
+  match: "(chất lượng hàng đầu|uy tín hàng đầu|đẳng cấp)"
+  category: marketing
+  severity: medium
+  register: social
+  why: "Tự khen không kiểm chứng."
+  replace: "Đưa bằng chứng: số đơn, năm bán, đánh giá."
+  source: obs
+- id: dung-bo-lo
+  phrase: "Đừng bỏ lỡ! / Nhanh tay sở hữu ngay!"
+  match: "(đừng bỏ lỡ|nhanh tay)"
+  category: marketing
+  severity: medium
+  register: social
+  why: "Câu thúc mua chung chung."
+  replace: "Nói hạn thật: \"giảm tới hết Chủ nhật\"."
+  source: obs
+- id: tuyet-voi
+  phrase: "tuyệt vời / hoàn hảo / tuyệt hảo (dày đặc)"
+  match: "(tuyệt vời|hoàn hảo|tuyệt hảo)"
+  category: marketing
+  severity: medium
+  register: all
+  why: "Tính từ khen rỗng."
+  replace: "Tả cái cụ thể làm nó tốt."
+  source: obs
+- id: hai-long-uu-tien
+  phrase: "Sự hài lòng của Quý khách là ưu tiên hàng đầu của chúng tôi"
+  match: "(sự hài lòng của (quý )?khách|ưu tiên hàng đầu)"
+  category: marketing
+  severity: medium
+  register: all
+  why: "Khẩu hiệu dán cuối thông báo, không thêm thông tin."
+  replace: "Bỏ, hoặc nói việc cụ thể sẽ làm cho khách."
+  source: obs

@@ -1,0 +1,38 @@
+name: Cụm mới
+description: Đề xuất một cụm từ hoặc kiểu câu nghe như AI viết
+title: "[Cụm mới] "
+labels: ["cum-moi"]
+body:
+  - type: input
+    id: phrase
+    attributes:
+      label: Cụm từ hoặc kiểu câu
+      placeholder: "không chỉ ... mà còn ..."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Vì sao nghe như AI
+      description: Dịch từ tiếng Anh? Hay gặp ở đâu? Người Việt thường nói thế nào?
+    validations:
+      required: true
+  - type: textarea
+    id: replace
+    attributes:
+      label: Câu thay tự nhiên
+      placeholder: "Trước: ... / Sau: ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: register
+    attributes:
+      label: Lạc giọng ở mức nào
+      options: ["Mọi mức", "Thân mật (chat)", "Mạng xã hội", "Công việc (email)", "Trang trọng (công văn)"]
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Nguồn hoặc ví dụ thật
+      description: Link bài báo, bài đăng công khai, hoặc đoạn AI viết (che tên người)

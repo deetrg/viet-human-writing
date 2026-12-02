@@ -1,0 +1,27 @@
+name: Mức giọng mới
+description: Đề xuất một mức giọng hoặc kiểu văn chưa có (Zalo phụ huynh, livestream, tuyển dụng...)
+title: "[Mức giọng] "
+labels: ["muc-giong"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tên mức giọng hoặc kiểu văn
+    validations:
+      required: true
+  - type: textarea
+    id: human
+    attributes:
+      label: 3 đoạn người thật viết (che tên)
+    validations:
+      required: true
+  - type: textarea
+    id: ai
+    attributes:
+      label: 3 đoạn AI viết cùng đề
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Khác nhau ở đâu (xưng hô, tiểu từ, độ dài, định dạng)
