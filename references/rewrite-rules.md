@@ -70,22 +70,57 @@ Sau: lẩu đi, trời mưa
 ### Mạng xã hội
 
 Trước: 🌟 Bạn đã bao giờ tự hỏi làm thế nào để có làn da khỏe mạnh? 🌟 Hãy cùng khám phá bí quyết chăm sóc da đơn giản mà hiệu quả! ✅ Làm sạch ✅ Dưỡng ẩm ✅ Chống nắng #SkinCare #LamDep #ChamSocDa #DepMoiNgay #TuTin
-Sau: Da mình dầu, 2 năm trước mụn kín cả trán. Bỏ sữa rửa mặt có hạt, thêm kem chống nắng mỗi sáng, tới tháng thứ ba thì đỡ hẳn. Ai da dầu muốn biết mình xài loại nào thì hỏi nha.
+Sau (chi tiết do người viết đưa, không tự bịa): Da mình dầu, 2 năm trước mụn kín cả trán. Bỏ sữa rửa mặt có hạt, thêm kem chống nắng mỗi sáng, tới tháng thứ ba thì đỡ hẳn. Ai da dầu muốn biết mình xài loại nào thì hỏi nha.
 
 ### Công việc (email)
 
 Trước: Kính gửi anh Minh, Tôi hy vọng email này đến với anh trong tâm trạng tốt. Tôi viết email này nhằm thông báo rằng báo cáo quý 3 sẽ được hoàn thành chậm hơn dự kiến do một số yếu tố khách quan. Tôi rất mong nhận được sự thông cảm của anh. Nếu anh có bất kỳ câu hỏi nào, đừng ngần ngại liên hệ với tôi. Trân trọng.
-Sau: Anh Minh ơi, báo cáo quý 3 em xin lùi sang thứ Tư 15/10 ạ. Số liệu kho bên chi nhánh Cần Thơ tới thứ Hai mới chốt. Anh cần bản nháp trước thì em gửi phần doanh thu chiều nay được ạ.
+Sau: Chào anh Minh,
+
+Báo cáo quý 3 em xin phép lùi sang thứ Tư 15/10 ạ. Số liệu kho bên chi nhánh Cần Thơ tới thứ Hai mới chốt nên em chưa tổng hợp kịp. Em xin lỗi anh vì trễ hẹn ạ.
+
+Anh cần bản nháp trước thì chiều nay em gửi phần doanh thu được ạ. Anh xem giúp em mốc 15/10 có ổn không ạ.
+
+Em cảm ơn anh ạ.
+Lan
+
+Giữ: một câu xin lỗi, một câu cảm ơn, hỏi ý kiến người trên. Bỏ: "hy vọng email này đến với anh", "rất mong nhận được sự thông cảm", "đừng ngần ngại".
 
 ### Trang trọng
 
 Trước: Chúng tôi xin trân trọng thông báo đến Quý khách hàng rằng, nhằm nâng tầm trải nghiệm và mang đến dịch vụ hoàn hảo nhất, hệ thống sẽ được tiến hành bảo trì một cách toàn diện.
-Sau: Kính gửi Quý khách hàng, hệ thống sẽ tạm ngưng để bảo trì từ 22h00 ngày 12/12 đến 02h00 ngày 13/12. Trong thời gian này, Quý khách chưa đăng nhập được ứng dụng. Xin lỗi Quý khách vì sự bất tiện.
+Sau: Kính gửi Quý khách hàng,
 
-## 9. Viết lại cả đoạn, đừng vá từng chữ
+Nhằm nâng cao chất lượng dịch vụ, hệ thống sẽ tạm ngưng để bảo trì từ 22h00 ngày 12/12 đến 02h00 ngày 13/12. Trong thời gian này, Quý khách tạm thời không thể đăng nhập ứng dụng.
+
+Chúng tôi chân thành xin lỗi Quý khách vì sự bất tiện này. Mọi thắc mắc, Quý khách vui lòng liên hệ hotline 1900 xxxx.
+
+Trân trọng.
+
+Giữ: khung thông báo, "Nhằm nâng cao chất lượng dịch vụ", "tạm thời không thể", "vui lòng", "chân thành xin lỗi". Bỏ: "nâng tầm trải nghiệm", "dịch vụ hoàn hảo nhất", "một cách toàn diện", "tiến hành". Không hạ xuống khẩu ngữ kiểu "Quý khách chưa đăng nhập được", "Quý khách gọi hotline".
+
+## 9. Cắt khẩu hiệu thì bù chi tiết
+
+Bài chia sẻ, caption bị gọt hết câu sáo dễ thành trơ, cụt. Mỗi câu sáo bị cắt, thay bằng 1-2 chi tiết thật.
+
+Trước: Sau 6 tháng nỗ lực không ngừng, mình đã chinh phục IELTS 7.5, một hành trình đầy ý nghĩa.
+Sau (cắt mà không bù, trơ): IELTS 7.5 sau 6 tháng. Nghe thì mình dùng podcast với phim.
+Sau (có bù, điểm do người viết đưa): IELTS 7.5 sau 6 tháng ôn, Listening 8.5 nhưng Writing chỉ 6.5. Phần nghe mình luyện bằng podcast với phim, ngày nào cũng nghe ít nhất 30 phút.
+
+Chi tiết lấy từ bản gốc hoặc hỏi người viết. Không có thì để trống "[điểm từng kỹ năng]" cho người viết điền.
+
+## 10. Đọc lại lần cuối
+
+Sau khi sửa, đọc lại cả bài một lượt như người nhận:
+- Lặp từ, lỗi gõ: "cần màn hình đẹp hay hay chụp xa" → "cần màn hình đẹp hoặc hay chụp xa".
+- Câu cụt một ý đứng riêng: gộp với câu bên cạnh.
+- Câu dồn ba điều kiện: tách hai câu.
+- Xưng hô, tiểu từ còn đúng một cặp từ đầu đến cuối.
+
+## 11. Viết lại cả đoạn, đừng vá từng chữ
 
 Thay "đóng vai trò quan trọng" bằng "giữ vị trí thiết yếu" là vẫn văn AI. Hỏi: đoạn này muốn người đọc biết gì, làm gì? Viết lại từ câu trả lời đó.
 
-## 10. Không bịa
+## 12. Không bịa
 
 Bỏ được câu rỗng mà thiếu chi tiết thì hỏi người dùng (tên, số, ngày, chuyện thật). Không tự thêm trải nghiệm cá nhân, số liệu, lời khen của khách.

@@ -10,7 +10,7 @@ Written in Vietnamese. Inspired by [blader/humanizer](https://github.com/blader/
 
 Skill giúp AI viết tiếng Việt cho ra giọng người: bỏ câu sáo, bỏ văn dịch, xưng hô đúng vai, dấu câu và định dạng kiểu người Việt. Có:
 
-- `SKILL.md`: quy trình, bảng chọn mức giọng, 12 luật, danh sách tự kiểm.
+- `SKILL.md`: quy trình, bảng chọn mức giọng, 14 luật, danh sách tự kiểm.
 - `references/phrases.md`: 99 cụm và kiểu câu lộ giọng AI, kèm lý do và câu thay (sinh từ `data/phrases.yaml`).
 - `references/rewrite-rules.md`, `xung-ho.md`, `format.md`: luật viết lại kèm ví dụ trước → sau, xưng hô và tiểu từ, dấu câu.
 - `references/ports.md`: bản dưới 1.500 ký tự cho ChatGPT, Gemini, system prompt.
@@ -31,7 +31,7 @@ Claude.ai (web, app): tải `viet-human-writing.zip` ở mục Releases, vào Se
 
 Codex, Cursor, Gemini CLI và agent khác đọc được SKILL.md: chép cả thư mục vào thư mục skill của agent đó (ví dụ `~/.codex/skills/`, `~/.gemini/skills/`), hoặc dùng `npx skills add deetrg/viet-human-writing`.
 
-ChatGPT: Cài đặt > Cá nhân hóa > Hướng dẫn tùy chỉnh, dán bản ChatGPT trong `references/ports.md` (1.264 ký tự). Hoặc tạo GPT riêng, dán vào Instructions và tải `references/phrases.md` lên Knowledge.
+ChatGPT: Cài đặt > Cá nhân hóa > Hướng dẫn tùy chỉnh, dán bản ChatGPT trong `references/ports.md` (1.445 ký tự). Hoặc tạo GPT riêng, dán vào Instructions và tải `references/phrases.md` lên Knowledge.
 
 Gemini: Gems > Tạo Gem, dán bản Gemini trong `references/ports.md`, tải `references/phrases.md` lên mục Kiến thức.
 
@@ -43,7 +43,12 @@ Email xin lùi hạn, trước:
 
 Sau:
 
-> Báo cáo thị trường quý 4 em xin lùi sang thứ Sáu 19/12 ạ. Đối tác gửi dữ liệu khảo sát trễ, mà phần phân tích chính dựa vào số này, nên em cần thêm mấy ngày để rà và tổng hợp lại cho đúng.
+> Báo cáo thị trường quý 4 em xin phép lùi sang thứ Sáu 19/12 ạ. Đối tác gửi dữ liệu khảo sát trễ, mà phần phân tích chính dựa vào số này, nên em cần thêm mấy ngày để rà và tổng hợp lại cho đúng. Em xin lỗi anh vì trễ hẹn ạ.
+>
+> Anh xem giúp em mốc 19/12 có ổn không ạ.
+>
+> Em cảm ơn anh ạ.
+> Lan
 
 Tin nhắn rủ bạn, trước:
 
@@ -55,7 +60,7 @@ Sau:
 > đi ăn đi, tuần này mệt quá
 > lẩu thái hay nướng hàn, hay ăn chay cũng đc
 
-Thêm 4 cặp và kết quả chấm mù ở `examples.md`.
+Thêm 4 cặp ở `examples.md`. Chấm mù độc lập: bản có skill thắng 6/6 (`tests/blind/judge-opus.md`).
 
 ## Quét một file
 

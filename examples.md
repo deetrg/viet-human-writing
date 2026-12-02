@@ -10,18 +10,17 @@ Sáu đoạn gốc giọng AI, soạn theo kiểu ChatGPT/Gemini hay trả lời
 | | Gốc | Không skill | Có skill |
 |---|---|---|---|
 | Số chỗ dính danh sách (`scripts/scan.py`, cộng 6 bài) | 79 | 24 | 0 |
-| Chấm mù: bản nào giống người hơn | | 0/6 | 6/6 |
+| Chấm mù độc lập (Claude Opus, `tests/blind/judge-opus.md`): bản giống người hơn | | 0/6 | 6/6 |
 
-Cách chấm: hai bản mỗi cặp được xáo thứ tự ngẫu nhiên thành X/Y (`tests/blind/packet.md`, đáp án `tests/blind/key.md`), người chấm chọn bản nghe giống người Việt viết hơn. Vòng chấm đầu do người soạn skill làm nên chưa độc lập; cặp 5 (thông báo trang trọng) thắng sát vì văn hành chính vốn có khuôn, cặp 3 có người sẽ thấy "t" quá suồng sã. Điểm máy quét chỉ đếm dấu hiệu bề mặt và skill được viết để tránh đúng những cụm đó, nên số 0 ở cột có skill không chứng minh được gì về giọng. Ai muốn chấm lại: mở `tests/blind/packet.md`, chấm xong mới mở `key.md`, gửi kết quả qua issue.
+Cách chấm: hai bản mỗi cặp được xáo thứ tự thành X/Y (`tests/blind/packet.md`), người chấm chọn trước rồi mới mở `tests/blind/key.md`. Cặp 5 (thông báo trang trọng) thắng sát. Điểm máy quét chỉ đếm dấu hiệu bề mặt và skill được viết để tránh đúng những cụm đó, nên số 0 ở cột có skill không chứng minh được gì về giọng.
 
-Lý do chọn ở vòng chấm đầu:
+Người chấm chỉ ra ba chỗ skill v0.1.0 sửa quá tay; bản v0.1.1 đã thêm luật và viết lại các ví dụ bên dưới theo đó:
 
-1. Bản không skill giữ emoji đầu dòng, "không chỉ... mà còn", lời thúc "nhanh tay", dàn hashtag.
-2. Bản không skill vẫn "em xin phép báo với anh là... sẽ hoàn thành trễ hơn so với kế hoạch", "một cách kỹ lưỡng", câu mời liên hệ ở cuối. Bản có skill nói việc ở câu đầu.
-3. Bản không skill vẫn có danh sách đánh số và "Hey!" trong tin nhắn bạn bè; bản có skill là bốn bong bóng chat.
-4. Bản không skill giữ "Hành trình", "không chỉ là một kỹ năng", bộ 5 mục nhãn và câu hỏi kéo comment.
-5. Hai bản gần nhau; bản có skill bỏ câu khẩu hiệu "sự hài lòng... ưu tiên hàng đầu" và thêm câu dặn thanh toán trước 23h.
-6. Bản không skill mở bằng "tùy vào nhu cầu của bạn", kết "Hy vọng giúp được bạn!"; bản có skill khuyên thẳng theo tình huống.
+1. Văn trang trọng bị hạ xuống khẩu ngữ ("Quý khách chưa chuyển tiền... được", mất "vui lòng"). Nay giữ khung chuẩn của thông báo, chỉ cắt câu tô vẽ (cặp 5).
+2. Email cho sếp mất phép lịch sự (không xin lỗi, cảm ơn; "em chốt luôn ạ" nghe như tự quyết; ký "Em Lan"). Nay giữ một câu xin lỗi, hỏi ý kiến, kết "Em cảm ơn anh ạ." và ký tên trơn (cặp 2).
+3. Bài chia sẻ bị gọt thành trơ, câu cụt, lặp "hay hay". Nay có bước đọc lại lần cuối và luật bù 1-2 chi tiết thật cho mỗi khẩu hiệu bị cắt (cặp 1, 4, 6). Bài IELTS gốc không có điểm từng kỹ năng nên skill không tự thêm; người viết có thì chèn vào đoạn đầu.
+
+Bộ chấm mù (`packet.md`) giữ nguyên các bản v0.1.0 để ai cũng chấm lại được.
 
 ## 1. Caption bán cà phê (mạng xã hội)
 
@@ -57,10 +56,10 @@ Hãy để Rang Mộc cùng bạn bắt đầu mỗi buổi sáng thật năng l
 #RangMoc #CaPheNguyenChat #CauDat #CoffeeLover
 ```
 
-Có skill (0 chỗ, điểm 0, 36 chữ):
+Có skill, v0.1.1 (0 chỗ, điểm 0, 44 chữ):
 
 ```text
-Cà phê Rang Mộc lấy hạt Cầu Đất, rang mộc bằng tay, không pha trộn gì thêm. Vị đậm, uống buổi sáng là tỉnh.
+Cà phê Rang Mộc lấy hạt ở Cầu Đất, vùng mát quanh năm, rang mộc bằng tay, 100% nguyên chất, không pha trộn gì thêm. Vị đậm, uống buổi sáng là tỉnh.
 
 Tuần này giảm 20%, ship toàn quốc. Inbox shop để đặt nha.
 ```
@@ -99,16 +98,17 @@ Trân trọng,
 Lan
 ```
 
-Có skill (0 chỗ, điểm 0, 60 chữ):
+Có skill, v0.1.1 (0 chỗ, điểm 0, 73 chữ):
 
 ```text
 Chào anh Tuấn,
 
-Báo cáo thị trường quý 4 em xin lùi sang thứ Sáu 19/12 ạ. Đối tác gửi dữ liệu khảo sát trễ, mà phần phân tích chính dựa vào số này, nên em cần thêm mấy ngày để rà và tổng hợp lại cho đúng.
+Báo cáo thị trường quý 4 em xin phép lùi sang thứ Sáu 19/12 ạ. Đối tác gửi dữ liệu khảo sát trễ, mà phần phân tích chính dựa vào số này, nên em cần thêm mấy ngày để rà và tổng hợp lại cho đúng. Em xin lỗi anh vì trễ hẹn ạ.
 
-Anh đồng ý thì em chốt mốc 19/12 luôn ạ.
+Anh xem giúp em mốc 19/12 có ổn không ạ.
 
-Em Lan
+Em cảm ơn anh ạ.
+Lan
 ```
 
 ## 3. Tin nhắn rủ bạn đi ăn (thân mật)
@@ -137,7 +137,7 @@ Hey! Cuối tuần này bạn rảnh không? Mình định rủ đi ăn cho thư
 Bạn thích chỗ nào nhất? Báo mình nhé để mình đặt bàn trước! 🍲
 ```
 
-Có skill (0 chỗ, điểm 0, 28 chữ):
+Có skill, v0.1.1 (0 chỗ, điểm 0, 28 chữ):
 
 ```text
 ê cuối tuần rảnh ko
@@ -180,18 +180,14 @@ Tiếng Anh ngày nay không chỉ là một kỹ năng mà còn mở ra rất n
 Học tiếng Anh là một chặng đường dài nhưng rất đáng. Mong là bài viết giúp ích cho bạn! Còn bạn, bạn đang học tiếng Anh theo cách nào? Comment cho mình biết nhé! 💬
 ```
 
-Có skill (0 chỗ, điểm 0, 77 chữ):
+Có skill, v0.1.1 (0 chỗ, điểm 0, 82 chữ):
 
 ```text
-IELTS 7.5 sau 6 tháng ôn, mấy thứ mình thấy có tác dụng
+IELTS 7.5 sau 6 tháng ôn: mấy thứ mình thấy có tác dụng
 
-Học mỗi ngày, ít cũng được. Từ vựng mình nhớ được là nhờ ngày nào cũng gặp lại.
+Học mỗi ngày, ít cũng được, vì từ vựng phải gặp lại nhiều ngày liền mới nhớ. Phần nghe mình luyện bằng podcast với phim. Còn viết thì ngày nào cũng viết một đoạn, lâu dần diễn đạt đỡ bí hơn.
 
-Nghe thì mình dùng podcast với phim.
-
-Ngày nào cũng viết một đoạn, lâu dần diễn đạt đỡ bí hơn.
-
-Có bạn học chung thì khó bỏ giữa chừng, 6 tháng không ngắn đâu.
+Có bạn học chung thì khó bỏ giữa chừng, mà 6 tháng thì không ngắn đâu.
 
 Ai đang ôn muốn hỏi phần nào cứ comment, mình trả lời.
 ```
@@ -234,18 +230,18 @@ Sự hài lòng của Quý khách luôn là ưu tiên hàng đầu của chúng 
 Trân trọng cảm ơn!
 ```
 
-Có skill (0 chỗ, điểm 0, 79 chữ):
+Có skill, v0.1.1 (0 chỗ, điểm 0, 100 chữ):
 
 ```text
 THÔNG BÁO BẢO TRÌ HỆ THỐNG
 
 Kính gửi Quý khách hàng,
 
-Ứng dụng tạm ngưng để bảo trì, nâng cấp từ 23h00 ngày 14/12 đến 03h00 ngày 15/12.
+Nhằm nâng cao chất lượng dịch vụ, ứng dụng sẽ tạm ngưng để bảo trì, nâng cấp từ 23h00 ngày 14/12 đến 03h00 ngày 15/12.
 
-Trong thời gian này, Quý khách chưa chuyển tiền và thanh toán hóa đơn được. Khoản nào cần thanh toán trong đêm 14/12, Quý khách nên thực hiện trước 23h00.
+Trong thời gian này, Quý khách tạm thời không thể thực hiện giao dịch chuyển tiền và thanh toán hóa đơn. Quý khách có nhu cầu thanh toán trong đêm 14/12 vui lòng thực hiện trước 23h00.
 
-Chúng tôi xin lỗi Quý khách vì sự bất tiện. Cần hỗ trợ, Quý khách gọi hotline 1900 1234.
+Chúng tôi chân thành xin lỗi Quý khách vì sự bất tiện này. Mọi thắc mắc, Quý khách vui lòng liên hệ hotline 1900 1234.
 
 Trân trọng.
 ```
@@ -276,12 +272,12 @@ Samsung thì có nhiều mẫu mã hơn, màn hình đẹp và cho phép tùy ch
 Nói chung, nếu bạn thích sự đơn giản, ổn định thì chọn iPhone; còn nếu thích linh hoạt, tùy biến thì Samsung là lựa chọn tốt. Hy vọng giúp được bạn!
 ```
 
-Có skill (0 chỗ, điểm 0, 68 chữ):
+Có skill, v0.1.1 (0 chỗ, điểm 0, 65 chữ):
 
 ```text
 Đang xài MacBook hay iPad thì lấy iPhone, mấy máy Apple chạy chung với nhau tiện hơn. iPhone cũng chạy ổn định và bán lại được giá.
 
-Thích chỉnh giao diện theo ý mình, cần màn hình đẹp hay hay chụp xa thì lấy Samsung dòng Galaxy S, zoom mạnh hơn.
+Thích tùy chỉnh giao diện, cần màn hình đẹp hoặc hay chụp xa thì lấy Galaxy S, zoom mạnh hơn hẳn.
 
 Bạn định mua tầm giá bao nhiêu? Biết giá thì mình gợi ý cụ thể máy luôn.
 ```
